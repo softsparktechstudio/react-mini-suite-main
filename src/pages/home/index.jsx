@@ -1,0 +1,199 @@
+import React from 'react'
+import { Col1, Col2, Row, Styled } from './styled'
+import { FaFacebook, FaGithub, FaLinkedin, FaPhoneAlt, FaUser, FaYoutube } from 'react-icons/fa'
+import { MdEmail } from 'react-icons/md'
+import IndianFlag from '../../components/IndianFlag'
+import { TbWorldWww } from 'react-icons/tb'
+
+const Home = () => {
+    function formatISTLabel(iso) {
+        try {
+            const d = new Date(iso);
+            const parts = new Intl.DateTimeFormat("en-US", {
+                month: "short",
+                day: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false,
+                timeZone: "Asia/Kolkata",
+            }).formatToParts(d);
+
+            const get = (t) => parts.find((p) => p.type === t)?.value || "";
+            return `${get("month")} ${get("day")}, ${get("year")} ${get("hour")}:${get("minute")}:${get("second")} hrs`;
+        } catch {
+            return "-";
+        }
+    }
+
+    // choose commit time, fall back to build time
+    const LAST_ISO =
+        (typeof __APP_COMMIT_ISO__ !== "undefined" && __APP_COMMIT_ISO__) ||
+        (typeof __APP_BUILD_ISO__ !== "undefined" && __APP_BUILD_ISO__) ||
+        null;
+
+    const lastUpdatedLabel = LAST_ISO ? formatISTLabel(LAST_ISO) : "-";
+
+    return (
+        <>
+            <Styled.Wrapper>
+                <h3>React Mini Suite - last updated: <time dateTime={LAST_ISO || ""}>{lastUpdatedLabel}</time></h3>
+
+
+                <fieldset>
+                    <legend>About Project</legend>
+                    <div className='para'>
+                        <div className='section'>
+                            <b>React Mini Suite</b> is a curated set of <i>refactored</i>, single-purpose tools-bits and parts from apps I built while freelancing (plus a few I studied online)-now cleaned up and open-sourced. Many of these began in <b>PHP</b>, <b>C/C++</b>, <b>Visual Basic</b>, <b>Java</b>, and <b>vanilla JavaScript</b> (and later <b>React</b>), and have been modernized, standardized, and ported into a lightweight React (Vite) shell.
+                        </div>
+
+                        <div className='section'>
+                            <h3>What's inside</h3>
+                            <ul>
+                                <li>Real client utilities, refactored: PHP / C/C++ / JavaScript / React → consistent UI, confirm dialogs, and print views</li>
+                                <li>Vanilla HTML + SCSS + JavaScript apps, hosted in an isolated React route (no CSS/JS clashes)</li>
+                                <li>Offline-first with tidy "Print / Save as PDF" layouts</li>
+                                <li>Examples: UPI QR Generator, Daily Focus Planner, Cash Denomination Counter (more coming)</li>
+                            </ul>
+                        </div>
+
+                        <div className='section'>
+                            <h3>How to use</h3>
+                            <ul>
+                                <li>Pick an app from the left → start using instantly</li>
+                                <li>Use Print / Save as PDF where available</li>
+                                <li>Your data stays on your device (<b>localStorage only</b>)</li>
+                            </ul>
+                        </div>
+
+                        <div className='section'>
+                            <h3>Why this exists</h3>
+                            <ul>
+                                <li>Share real, field-tested freelance utilities with the community</li>
+                                <li>Provide reusable patterns for counters, billing, planning, and simple ops</li>
+                            </ul>
+                        </div>
+
+                        <div className='section'>
+                            <h3>Contribute / Feedback</h3>
+                            ⭐ the repo, file issues, or suggest an app idea.
+                        </div>
+
+                        <div className='section'>
+                            <h3>Live: <a href="https://a2rp.github.io/react-mini-suite/home" target='_blank'>a2rp.github.io/react-mini-suite/home</a></h3>
+                            <h3>Code: <a href="https://github.com/a2rp/react-mini-suite" target='_blank'>github.com/a2rp/react-mini-suite</a></h3>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>About Developer</legend>
+                    <div className='aboutDeveloper'>
+                        <Row>
+                            <Col1>Name</Col1>
+                            <Col2>
+                                Test
+                                <div className="icon"><FaUser size={20} /></div>
+                            </Col2>
+                        </Row>
+                        <Row>
+                            <Col1>Phone</Col1>
+                            <Col2>
+                                <a
+                                    href="tel:+918123747965"
+                                >+91 8123747965</a>
+                                <div className="icon"><FaPhoneAlt size={20} /></div>
+                            </Col2>
+                        </Row>
+                        <Row>
+                            <Col1>Email</Col1>
+                            <Col2>
+                                <a
+                                    href="mailto:ash.ranjan09@gmail.com"
+                                >ash.ranjan09@gmail.com</a>
+                                <div className="icon"><MdEmail size={20} /></div>
+                            </Col2>
+                        </Row>
+                        <Row>
+                            <Col1>Nationality</Col1>
+                            <Col2>
+                                The Republic of India
+                                <div className="icon"><IndianFlag /></div>
+                            </Col2>
+                        </Row>
+                        <Row>
+                            <Col1>Website</Col1>
+                            <Col2>
+                                <a
+                                    href="#"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >#</a>
+                                <div className="icon"><TbWorldWww size={20} /></div>
+                            </Col2>
+                        </Row>
+                        <Row>
+                            <Col1>Old Website</Col1>
+                            <Col2>
+                                <a
+                                    href="#"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >#/</a>
+                                <div className="icon"><TbWorldWww size={20} /></div>
+                            </Col2>
+                        </Row>
+                        <Row>
+                            <Col1>Facebook</Col1>
+                            <Col2>
+                                <a
+                                    href="https://www.facebook.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >facebook.com/</a>
+                                <div className="icon"><FaFacebook size={20} /></div>
+                            </Col2>
+                        </Row>
+                        <Row>
+                            <Col1>LinkedIn</Col1>
+                            <Col2>
+                                <a
+                                    href="https://www.linkedin.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >linkedin.com/</a>
+                                <div className="icon"><FaLinkedin size={20} /></div>
+                            </Col2>
+                        </Row>
+                        <Row>
+                            <Col1>YouTube</Col1>
+                            <Col2>
+                                <a
+                                    href="https://www.youtube.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >youtube.com/</a>
+                                <div className="icon"><FaYoutube size={20} /></div>
+                            </Col2>
+                        </Row>
+                        <Row>
+                            <Col1>GitHub</Col1>
+                            <Col2>
+                                <a
+                                    href="https://github.com/a2rp"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >github.com/a2rp</a>
+                                <div className="icon"><FaGithub size={20} /></div>
+                            </Col2>
+                        </Row>
+                    </div>
+                </fieldset>
+            </Styled.Wrapper >
+        </>
+    )
+}
+
+export default Home
+
